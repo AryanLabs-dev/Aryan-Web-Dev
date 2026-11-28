@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced JavaScript | AryanLabs</title>
+    <style>
+        :root {
+
+            --bg-void-black: #040505;
+            --bg-obsidian: #070908;
+            --bg-charcoal-deep: #0b0e0d;
+            --bg-slate-shadow: #0f1412;
+
+
+            --glow-forest-dark: #0a2216;
+            --glow-emerald-deep: #113b26;
+            --glow-emerald-mid: #1a5c3b;
+            --glow-jade-soft: #287d52;
+            --glow-mint-highlight: #399e6b;
+
+
+            --glow-abyss-blue: #07101c;
+            --glow-midnight-navy: #0d1f36;
+            --glow-sapphire-dim: #153257;
+
+
+            --glow-amber-shadow: rgba(180, 138, 90, 0.08);
+            --glow-gold-whisper: rgba(212, 175, 55, 0.04);
+
+
+            --grid-line-faint: rgba(255, 255, 255, 0.022);
+            --grid-line-accent: rgba(57, 158, 107, 0.035);
+            --beam-light-soft: rgba(255, 255, 255, 0.018);
+            --beam-emerald-sheen: rgba(40, 125, 82, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background-color: var(--bg-void-black);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            width: 100%;
+            overflow-x: hidden;
+            position: relative;
+
+
+            background-color: var(--bg-obsidian);
+
+
+            background-image:
+
+                linear-gradient(125deg,
+                    transparent 0%,
+                    transparent 38%,
+                    var(--beam-light-soft) 45%,
+                    transparent 52%,
+                    transparent 100%),
+
+
+                linear-gradient(155deg,
+                    transparent 0%,
+                    transparent 60%,
+                    var(--beam-emerald-sheen) 78%,
+                    transparent 95%),
+
+
+                linear-gradient(to bottom,
+                    var(--grid-line-faint) 1px,
+                    transparent 1px),
+
+
+                linear-gradient(to right,
+                    var(--grid-line-faint) 1px,
+                    transparent 1px),
+
+
+                linear-gradient(to bottom,
+                    var(--grid-line-accent) 1px,
+                    transparent 1px),
+
+
+                linear-gradient(to right,
+                    var(--grid-line-accent) 1px,
+                    transparent 1px),
+
+
+                radial-gradient(ellipse 55% 40% at 14% 98%,
+                    var(--glow-mint-highlight) 0%,
+                    var(--glow-jade-soft) 22%,
+                    var(--glow-emerald-mid) 42%,
+                    transparent 72%),
+
+
+                radial-gradient(ellipse 80% 55% at 22% 95%,
+                    var(--glow-emerald-deep) 0%,
+                    var(--glow-forest-dark) 45%,
+                    transparent 78%),
+
+
+                radial-gradient(circle at 92% 6%,
+                    var(--glow-sapphire-dim) 0%,
+                    var(--glow-midnight-navy) 26%,
+                    var(--glow-abyss-blue) 48%,
+                    transparent 70%),
+
+
+                radial-gradient(circle at 78% 58%,
+                    var(--glow-amber-shadow) 0%,
+                    var(--glow-gold-whisper) 35%,
+                    transparent 65%),
+
+
+                radial-gradient(circle at 8% 10%,
+                    var(--bg-void-black) 0%,
+                    transparent 55%),
+
+
+                linear-gradient(180deg,
+                    rgba(4, 5, 5, 0.85) 0%,
+                    rgba(7, 9, 8, 0.45) 48%,
+                    rgba(10, 34, 22, 0.25) 85%,
+                    rgba(17, 59, 38, 0.35) 100%),
+
+
+                linear-gradient(165deg,
+                    var(--bg-void-black) 0%,
+                    var(--bg-obsidian) 35%,
+                    var(--bg-charcoal-deep) 65%,
+                    var(--bg-slate-shadow) 85%,
+                    var(--glow-forest-dark) 100%);
+
+
+            background-size:
+                100% 100%,
+                100% 100%,
+                48px 48px,
+                48px 48px,
+                240px 240px,
+                240px 240px,
+                100% 100%,
+                100% 100%,
+                100% 100%,
+                100% 100%,
+                100% 100%,
+                100% 100%,
+                100% 100%;
+
+
+            background-position:
+                0 0,
+                0 0,
+                0 0,
+                0 0,
+                0 0,
+                0 0,
+                center center,
+                center center,
+                center center,
+                center center,
+                center center,
+                center center,
+                center center;
+
+            background-repeat:
+                no-repeat,
+                no-repeat,
+                repeat,
+                repeat,
+                repeat,
+                repeat,
+                no-repeat,
+                no-repeat,
+                no-repeat,
+                no-repeat,
+                no-repeat,
+                no-repeat,
+                no-repeat;
+
+            background-attachment: fixed;
+        }
+
+
+
+
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -2;
+            background-image:
+                radial-gradient(ellipse 45% 35% at 18% 92%,
+                    rgba(57, 158, 107, 0.16) 0%,
+                    rgba(26, 92, 59, 0.08) 45%,
+                    transparent 75%),
+                radial-gradient(circle at 88% 12%,
+                    rgba(21, 50, 87, 0.18) 0%,
+                    transparent 60%);
+            animation: luxuryAuroraPulse 14s ease-in-out infinite alternate;
+        }
+
+
+
+
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%,
+                    transparent 58%,
+                    rgba(2, 3, 3, 0.55) 88%,
+                    rgba(0, 0, 0, 0.82) 100%);
+        }
+
+
+
+
+
+        @keyframes luxuryAuroraPulse {
+            0% {
+                opacity: 0.65;
+                transform: scale(1) translate(0px, 0px);
+            }
+
+            50% {
+                opacity: 0.95;
+                transform: scale(1.04) translate(12px, -8px);
+            }
+
+            100% {
+                opacity: 0.75;
+                transform: scale(1.02) translate(-6px, 4px);
+            }
+        }
+
+        .HeyAryan {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 34px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            color: #F4F7F5;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 12px;
+
+            background: linear-gradient(145deg,
+                    #1F683E 0%,
+                    #14472A 55%,
+                    #0C2B19 100%);
+
+            border: 1px solid rgba(57, 158, 107, 0.45);
+
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.25),
+                inset 0 -2px 6px rgba(0, 0, 0, 0.45),
+                0 8px 24px -6px rgba(31, 104, 62, 0.55);
+
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .HeyAryan::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 75%;
+            height: 100%;
+            background: linear-gradient(120deg,
+                    transparent 0%,
+                    rgba(255, 255, 255, 0.22) 50%,
+                    transparent 100%);
+            transform: skewX(-25deg);
+            transition: left 0.65s ease;
+            pointer-events: none;
+        }
+
+        .HeyAryan:hover {
+            transform: translateY(-2px);
+            color: #FFFFFF;
+            border-color: rgba(82, 196, 136, 0.8);
+            background: linear-gradient(145deg,
+                    #288550 0%,
+                    #195935 55%,
+                    #0E361F 100%);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.4),
+                0 12px 32px -4px rgba(57, 158, 107, 0.75),
+                0 0 16px rgba(57, 158, 107, 0.35);
+        }
+
+        .HeyAryan:hover::before {
+            left: 140%;
+        }
+
+        .HeyAryan:active {
+            transform: translateY(1px) scale(0.98);
+            box-shadow:
+                inset 0 2px 6px rgba(0, 0, 0, 0.6),
+                0 4px 12px rgba(31, 104, 62, 0.4);
+        }
+
+        .HeyAryanText {
+            display: inline-block;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+
+            background: linear-gradient(135deg,
+                    #FFFFFF 0%,
+                    #E2ECE7 35%,
+                    #6EE7B7 68%,
+                    #389660 100%);
+            background-size: 200% auto;
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+
+            filter: drop-shadow(0 4px 20px rgba(56, 150, 96, 0.28));
+
+            transition: background-position 0.6s ease, filter 0.4s ease;
+        }
+
+        .HeyAryanText:hover {
+            background-position: right center;
+            filter: drop-shadow(0 6px 28px rgba(82, 196, 136, 0.5));
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <h1 class="HeyAryanText">Welcome to Aryan Labs</h1>
+    </div>
+    <div><button onclick="Change()" class="HeyAryan">Click Me to Toggle</button></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
