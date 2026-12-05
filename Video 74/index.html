@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator | AryanLabs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&family=Black+Ops+One&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-image: url(bg.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            background-color: #121212;
+        }
+
+        h1 {
+            font-family: 'Roboto', sans-serif;
+            font-weight: bolder;
+            font-size: 40px;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .hey {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+            width: 40vw;
+            min-width: 320px;
+            padding: 25px;
+            background-color: rgba(0, 0, 0, 0.611);
+            backdrop-filter: saturate(150%) blur(5px);
+            -webkit-backdrop-filter: saturate(150%) blur(5px);
+            border-radius: 20px;
+        }
+
+        img {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 20px;
+            display: none;
+            border-radius: 10px;
+            background: white;
+            padding: 8px;
+        }
+
+        .container input {
+            background-color: rgba(0, 0, 0, 0.36);
+            color: white;
+            border: none;
+            outline: none;
+            border-radius: 20px;
+            width: 22vw;
+            min-width: 250px;
+            height: 45px;
+            padding: 0 15px;
+            caret-color: rgb(255, 0, 0);
+            font-size: 20px;
+            text-align: center;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        input::placeholder {
+            font-family: 'Roboto', sans-serif;
+            font-weight: bolder;
+            font-size: 18px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        #Button {
+            background-color: white;
+            color: black;
+            border: none;
+            border-radius: 20px;
+            margin-top: 25px;
+            width: 16vw;
+            min-width: 200px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            font-family: 'Roboto', sans-serif;
+            font-size: 13px;
+            transition: all 0.5s;
+        }
+
+        #Button:active {
+            transform: scale(0.9);
+        }
+
+        #Button:hover {
+            background: linear-gradient(45deg, rgb(13, 12, 12), rgb(33, 33, 33), black);
+            color: white;
+        }
+
+
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+
+
+        .hey {
+            position: static;
+            transform: none;
+            margin: auto;
+        }
+
+        .container {
+            width: min(90%, 550px);
+            min-width: 0;
+            min-height: 60vh;
+            padding: clamp(20px, 5vw, 35px);
+        }
+
+        h1 {
+            font-size: clamp(25px, 5vw, 40px);
+            text-align: center;
+        }
+
+        .container input {
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        #Button {
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        #Image {
+            width: min(200px, 100%);
+            max-width: 100%;
+            height: auto;
+            aspect-ratio: 1;
+            object-fit: contain;
+        }
+
+
+
+        footer {
+            width: 100%;
+            margin-top: auto;
+            padding: 22px 15px;
+            text-align: center;
+            background: #080808;
+            border-top: 1px solid #292929;
+        }
+
+
+        footer h2 {
+            color: #aaa;
+            font-family: 'Anonymous Pro', monospace;
+            font-size: clamp(11px, 2vw, 15px);
+            font-weight: 400;
+            letter-spacing: .5px;
+        }
+
+
+
+
+
+        footer {
+            width: 100%;
+            margin-top: 40px;
+            padding: 24px 7%;
+            background: #080808;
+            border-top: 1px solid #242424;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            font-family: 'Anonymous Pro', monospace;
+        }
+
+        footer h2 {
+            color: #888;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            transition: .3s ease;
+        }
+
+        footer h2::before {
+            content: "</> ";
+            color: #ff3030;
+            font-weight: 700;
+        }
+
+        footer h2::after {
+            content: " | ARYANLABS";
+            color: #ff3030;
+            font-weight: 700;
+        }
+
+        footer h2:hover {
+            color: #fff;
+        }
+
+
+
+        @media (max-width: 480px) {
+            footer {
+                margin-top: 30px;
+                padding: 22px 10px;
+            }
+
+            footer h2 {
+                font-size: 12px;
+                letter-spacing: .5px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 350px) {
+            footer h2 {
+                font-size: 10px;
+            }
+        }
+
+
+        @media (max-width: 768px) {
+            .container {
+                width: min(85%, 480px);
+                min-height: auto;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+        }
+
+
+
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 12px 0;
+            }
+
+            .container {
+                width: 100%;
+                padding: 25px 18px;
+                border-radius: 16px;
+            }
+
+            h1 {
+                font-size: clamp(23px, 7vw, 30px);
+                margin-bottom: 18px;
+            }
+
+            .container input {
+                height: 48px;
+                font-size: 15px;
+                padding: 0 12px;
+            }
+
+            input::placeholder {
+                font-size: 14px;
+            }
+
+            #Button {
+                height: 48px;
+                margin-top: 18px;
+            }
+
+            #Button h2 {
+                font-size: 14px;
+            }
+
+            #Image {
+                margin-bottom: 20px;
+            }
+
+            footer {
+                margin-top: auto;
+                padding: 20px 8px;
+            }
+        }
+
+
+
+        @media (max-width: 360px) {
+            body {
+                padding: 15px 10px 0;
+            }
+
+            .container {
+                padding: 22px 14px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            footer h2 {
+                font-size: 11px;
+            }
+        }
+
+
+
+        @media (min-width: 1200px) {
+            .container {
+                width: 40vw;
+                max-width: 550px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container hey">
+        <h1>Qr Code Generator</h1>
+        <img src="" id="Image" alt="QR Code">
+        <input type="text" id="Input" placeholder="Enter Url or Text">
+        <button id="Button">
+            <h2>Generate Qr Code</h2>
+        </button>
+    </div>
+    <footer>
+        <h2>Make With ❤️ by Aryan Singh</h2>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
