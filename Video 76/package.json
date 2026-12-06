@@ -1,0 +1,16 @@
+{
+  "name": "aryanlabs",
+  "version": "1.0.0",
+  "description": "Hey This Is My Own Labs",
+  "license": "ISC",
+  "author": "Aryan Singh",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "slugify": "^1.6.9"
+  }
+}
